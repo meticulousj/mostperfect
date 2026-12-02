@@ -1,17 +1,30 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, ChevronRight, Mail, Download, Sparkles, PlayCircle } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronRight, Mail, Download, Sparkles, PlayCircle, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useProgress } from "@/hooks/useProgress";
 import { bookParts, PROLOGUE } from "@/data/bookContent";
 import SEO from "@/components/SEO";
 import AutoResume from "@/components/AutoResume";
-import howItWorksVideo from "@/assets/how-it-works.mp4";
+import howItWorksVideo from "@/assets/how-it-works.mp4.asset.json";
 
 const Index = () => {
   const { overallPercentage, completedCount, totalChapters, progress } = useProgress();
   const hasStarted = progress.startedAt !== null;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const playVideo = () => {
+    setIsPlaying(true);
+    const el = videoRef.current;
+    if (el) {
+      el.play().catch(() => {
+        /* autoplay still blocked: controls are shown so the reader can start it */
+      });
+    }
+  };
 
   return (
     <div className="min-h-screen">
@@ -113,6 +126,70 @@ const Index = () => {
                 <Progress value={overallPercentage} className="h-2" />
               </div>
             )}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="border-t bg-background">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="max-w-2xl"
+          >
+            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+              <PlayCircle className="h-4 w-4" />
+              How it works
+            </p>
+            <h2 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">
+              Read, reflect, verify
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              A short look at how the guide works: move through 29 chapters, capture your
+              reflections, and track your progress as you rise from default human to
+              above human.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            className="mt-8 overflow-hidden rounded-xl border bg-card shadow-sm"
+          >
+            <div className="relative">
+              <video
+                ref={videoRef}
+                className="aspect-video w-full bg-black object-cover"
+                src={howItWorksVideo.url}
+                controls={isPlaying}
+                playsInline
+                loop
+                muted
+                preload="metadata"
+                aria-label="Explainer video: how the Most Perfect interactive guide works"
+              >
+                Your browser does not support embedded video.
+              </video>
+
+              {!isPlaying && (
+                <button
+                  type="button"
+                  onClick={playVideo}
+                  aria-label="Play the how it works video"
+                  className="group absolute inset-0 flex items-center justify-center bg-black/45 transition-colors hover:bg-black/30"
+                >
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full border border-background/40 bg-background/90 text-foreground shadow-lg transition-transform group-hover:scale-105 sm:h-20 sm:w-20">
+                    <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
+                  </span>
+                </button>
+              )}
+            </div>
+            <p className="px-4 py-3 text-xs text-muted-foreground">
+              A 10-second look at the guide. Tap play to watch.
+            </p>
           </motion.div>
         </div>
       </section>
