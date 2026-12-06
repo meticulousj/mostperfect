@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { bookParts } from "@/data/bookContent";
 import SEO from "@/components/SEO";
 import PremiumGate from "@/components/PremiumGate";
+import WorkbookDownload from "@/components/WorkbookDownload";
 
 const workbookMeta: Record<string, { essence: string }> = {
   "part-1": {
@@ -91,8 +92,6 @@ const Workbooks = () => {
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-5 sm:grid-cols-2">
           {bookParts.map((part, i) => {
-            const href = `/workbooks/workbook_part_${i + 1}.pdf`;
-            const filename = `Most_Perfect_Workbook_Part_${i + 1}.pdf`;
             return (
               <motion.div
                 key={part.id}
@@ -119,12 +118,7 @@ const Workbooks = () => {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Button asChild className="gap-2">
-                    <a href={href} download={filename}>
-                      <Download className="h-4 w-4" />
-                      Download PDF
-                    </a>
-                  </Button>
+                  <WorkbookDownload part={i + 1} />
                   <span className="text-xs text-muted-foreground">
                     {part.chapters.length} chapters · 5 pages
                   </span>
