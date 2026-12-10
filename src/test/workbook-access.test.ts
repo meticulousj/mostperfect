@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { describe, it, expect, vi } from "vitest";
 import { createDownloadHandler } from "../../supabase/functions/download-workbook/handler";
 
@@ -9,7 +8,7 @@ const setup = (userId: string | null = "buyer", paid = true) => {
   const deps = {
     getUserId: vi.fn(async () => userId),
     hasPaidPurchase: vi.fn(async () => paid),
-    readWorkbook: vi.fn(async () => new Blob(["%PDF-1.4 workbook"], { type: "application/pdf" })),
+    readWorkbook: vi.fn(async () => new TextEncoder().encode("%PDF-1.4 workbook").buffer),
   };
   return { deps, handle: createDownloadHandler(deps, { "Access-Control-Allow-Origin": "*" }) };
 };

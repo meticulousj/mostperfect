@@ -1,7 +1,7 @@
 export type DownloadDependencies = {
   getUserId: (token: string) => Promise<string | null>;
   hasPaidPurchase: (userId: string) => Promise<boolean>;
-  readWorkbook: (path: string) => Promise<Blob>;
+  readWorkbook: (path: string) => Promise<Blob | ArrayBuffer>;
 };
 
 export function createDownloadHandler(deps: DownloadDependencies, cors: Record<string, string>) {
