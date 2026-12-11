@@ -18,6 +18,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/authors-note", changefreq: "yearly", priority: "0.6" },
   { path: "/workbooks", changefreq: "monthly", priority: "0.7" },
   { path: "/progress", changefreq: "monthly", priority: "0.4" },
+  { path: "/auth", changefreq: "yearly", priority: "0.3" },
 ];
 
 const chapterEntries: SitemapEntry[] = allChapters.map((c) => ({
