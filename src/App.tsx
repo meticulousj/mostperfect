@@ -16,6 +16,7 @@ import Auth from "./pages/Auth.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import CloudSyncProvider from "@/components/CloudSyncProvider";
 import WelcomeTour from "@/components/WelcomeTour";
+import AppExplore from "@/components/AppExplore";
 
 const queryClient = new QueryClient();
 
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <AppExplore />
         </CloudSyncProvider>
       </BrowserRouter>
     </TooltipProvider>

@@ -212,7 +212,7 @@ const Index = () => {
               transition={{ delay: i * 0.08, duration: 0.4 }}
             >
               <Link
-                to="/course"
+                to={`/course#${part.id}`}
                 className="group flex h-full flex-col rounded-lg border bg-card p-5 transition-all hover:border-primary/30 hover:shadow-sm"
               >
                 <span className="text-xs font-semibold uppercase tracking-widest text-primary">

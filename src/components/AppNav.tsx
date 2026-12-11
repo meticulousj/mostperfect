@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, LayoutGrid, BarChart3, Lightbulb, PenLine, FileText, Menu, X, Moon, Sun, Search, LogIn, LogOut } from "lucide-react";
+import { Menu, X, Moon, Sun, Search, LogIn, LogOut } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
@@ -7,20 +7,13 @@ import { Button } from "@/components/ui/button";
 import { openGlobalSearch } from "@/components/GlobalSearch";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
-
-const navItems = [
-  { to: "/", label: "Home", icon: BookOpen },
-  { to: "/course", label: "Course", icon: LayoutGrid },
-  { to: "/progress", label: "Progress", icon: BarChart3 },
-  { to: "/concepts", label: "Key Concepts", icon: Lightbulb },
-  { to: "/authors-note", label: "Author's Note", icon: PenLine },
-  { to: "/workbooks", label: "Workbooks", icon: FileText },
-];
+import { appNavigation as navItems } from "@/lib/appNavigation";
 
 const AppNav = () => {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => setMobileOpen(false), [location.pathname]);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window === "undefined") return false;
     return localStorage.getItem("theme") === "dark";
@@ -64,8 +57,8 @@ const AppNav = () => {
   );
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <nav aria-label="Main navigation" className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2">
           <span className="font-serif text-lg font-semibold tracking-tight text-foreground">
             Most Perfect
@@ -73,14 +66,15 @@ const AppNav = () => {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-1 sm:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {navItems.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
+              aria-current={location.pathname === to || (to === "/course" && location.pathname.startsWith("/read/")) ? "page" : undefined}
               className={cn(
                 "flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                location.pathname === to
+                location.pathname === to || (to === "/course" && location.pathname.startsWith("/read/"))
                   ? "bg-accent text-accent-foreground"
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               )}
@@ -98,25 +92,31 @@ const AppNav = () => {
         </div>
 
         {/* Mobile toggle */}
-        <button
-          className="rounded-md p-2 text-muted-foreground sm:hidden"
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          className="text-muted-foreground xl:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        </Button>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t px-4 pb-4 sm:hidden">
+        <div id="mobile-navigation" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t px-4 pb-4 xl:hidden">
           {navItems.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
+              aria-current={location.pathname === to || (to === "/course" && location.pathname.startsWith("/read/")) ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
               className={cn(
                 "flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
-                location.pathname === to
+                location.pathname === to || (to === "/course" && location.pathname.startsWith("/read/"))
                   ? "bg-accent text-accent-foreground"
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               )}
@@ -125,7 +125,7 @@ const AppNav = () => {
               {label}
             </Link>
           ))}
-          <button
+          <Button variant="ghost"
             onClick={() => {
               setMobileOpen(false);
               openGlobalSearch();
@@ -134,16 +134,16 @@ const AppNav = () => {
           >
             <Search className="h-4 w-4" />
             Search
-          </button>
+          </Button>
           <div className="mt-2 border-t pt-3">
             {user ? (
-              <button
+              <Button variant="ghost"
                 onClick={() => { setMobileOpen(false); handleSignOut(); }}
                 className="flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 <LogOut className="h-4 w-4" />
                 Sign out
-              </button>
+              </Button>
             ) : (
               <Link
                 to="/auth"

@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, BookOpen, Search } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -12,6 +13,12 @@ import SEO from "@/components/SEO";
 
 const CourseOverview = () => {
   const { isCompleted, getPartProgress } = useProgress();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [hash]);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -62,7 +69,7 @@ const CourseOverview = () => {
         {bookParts.map((part) => {
           const partProgress = getPartProgress(part.chapters.map(c => c.id));
           return (
-            <AccordionItem key={part.id} value={part.id} className="border-none">
+            <AccordionItem key={part.id} id={part.id} value={part.id} className="scroll-mt-20 border-none">
               <AccordionTrigger className="rounded-lg px-4 py-3 hover:bg-accent hover:no-underline [&[data-state=open]]:bg-accent/50">
                 <div className="flex flex-1 items-center gap-3 text-left">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
