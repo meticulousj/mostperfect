@@ -12,3 +12,9 @@
 # Personal Standard Blueprint
 - [x] Reposition the $29 bundle with Jessica's outcome-led wording on the home page, paid access screens, and workbook page.
 - [x] Deploy the updated checkout product wording and verify the visible offer on desktop and mobile, home navigation, and sign-in entry.
+
+# 30-Day Above Human Challenge
+- [ ] Build 30 guided days across four phases, linked to relevant chapters.
+- [ ] Save daily completions and reflections on the reader's device.
+- [ ] Connect the challenge to home, navigation, and progress pages.
+- [ ] Verify daily actions, persistence, reset, and mobile navigation.

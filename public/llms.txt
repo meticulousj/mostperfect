@@ -8,6 +8,7 @@ Readers move from foundations to lived practice: claim an ultimate standard, ver
 
 - [Home](/): Overview of the book and guide.
 - [Course Map](/course): All 6 parts and 29 chapters.
+- [30-Day Above Human Challenge](/challenge): Thirty guided daily actions, reflection prompts, and verification steps across four phases.
 - [Prologue](/read/prologue): Start reading the book.
 - [Chapter 1](/read/ch-1): The first chapter.
 - [Key Concepts](/concepts): The 10 Laws of the Proven Life and core pillars.

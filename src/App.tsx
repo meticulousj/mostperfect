@@ -12,6 +12,7 @@ import ProgressDashboard from "./pages/ProgressDashboard.tsx";
 import KeyConcepts from "./pages/KeyConcepts.tsx";
 import AuthorsNote from "./pages/AuthorsNote.tsx";
 import Workbooks from "./pages/Workbooks.tsx";
+import Challenge from "./pages/Challenge.tsx";
 import Auth from "./pages/Auth.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import CloudSyncProvider from "@/components/CloudSyncProvider";

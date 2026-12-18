@@ -66,7 +66,7 @@ const AppNav = () => {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-1 xl:flex">
+        <div className="hidden items-center gap-1 min-[1400px]:flex">
           {navItems.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
@@ -98,7 +98,7 @@ const AppNav = () => {
           aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
-          className="text-muted-foreground xl:hidden"
+          className="text-muted-foreground min-[1400px]:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -107,7 +107,7 @@ const AppNav = () => {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-navigation" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t px-4 pb-4 xl:hidden">
+        <div id="mobile-navigation" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t px-4 pb-4 min-[1400px]:hidden">
           {navItems.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
