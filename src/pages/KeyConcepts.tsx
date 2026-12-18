@@ -44,10 +44,7 @@ const KeyConcepts = () => {
         description="The 10 Laws of the Proven Life and the Three Pillars of the Above Human path. Core principles distilled from Most Perfect."
         path="/concepts"
       />
-      <PremiumGate
-        title="Unlock Key Concepts"
-        description="Premium access reveals the full 10 Laws, Three Pillars, and the Manifesto — plus all six workbooks."
-      >
+      <PremiumGate>
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="font-serif text-3xl font-bold text-foreground">Key Concepts</h1>
         <p className="mt-2 text-muted-foreground">

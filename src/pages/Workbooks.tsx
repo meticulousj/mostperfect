@@ -37,14 +37,11 @@ const Workbooks = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Workbooks — Most Perfect Practice Guides"
-        description="Downloadable PDF workbooks for each part of Most Perfect. Practice the principles, verify your beliefs, and refine your identity."
+        title="Personal Standard Blueprint — Most Perfect"
+        description="Turn your standards into a plan you can practice. Six guided workbooks to examine your beliefs, define your personal standard, and create clear action commitments. $29, one-time."
         path="/workbooks"
       />
-      <PremiumGate
-        title="Unlock the Workbooks"
-        description="Get lifetime access to all six part workbooks plus the full Key Concepts library."
-      >
+      <PremiumGate>
       <section className="border-b">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
           <motion.div
@@ -53,14 +50,14 @@ const Workbooks = () => {
             transition={{ duration: 0.5 }}
           >
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">
-              Premium Workbooks
+              Personal Standard Blueprint
             </p>
             <h1 className="font-serif text-4xl font-bold leading-tight text-foreground sm:text-5xl">
-              Deep-Dive Companion Worksheets
+              Turn your standards into a plan you can practice.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              One downloadable PDF workbook for each of the six parts of the book — built around
-              self-assessment, identity mapping, and action planning. A direct complement to the{" "}
+              Work through six guided workbooks to examine your beliefs, define your personal
+              standard, and create clear action commitments. A direct complement to the{" "}
               <a
                 href="/Verification_Blueprint.pdf"
                 download

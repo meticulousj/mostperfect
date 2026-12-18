@@ -8,3 +8,7 @@
 - [x] Connect all main pages through shared navigation and an explore footer.
 - [x] Link home page parts directly to their course sections.
 - [x] Verify navigation on desktop and mobile.
+
+# Personal Standard Blueprint
+- [x] Reposition the $29 bundle with Jessica's outcome-led wording on the home page, paid access screens, and workbook page.
+- [x] Deploy the updated checkout product wording and verify the visible offer on desktop and mobile, home navigation, and sign-in entry.

@@ -9,15 +9,18 @@ type Props = {
 };
 
 const PREMIUM_FEATURES = [
-  "All 6 part workbooks (PDF downloads)",
+  "Examine your beliefs with guided self-assessments",
+  "Define your personal standard through identity mapping",
+  "Create clear action commitments you can practice",
+  "Includes all six guided workbooks (PDF downloads)",
   "Full Key Concepts library — 10 Laws & Three Pillars",
   "The Manifesto and Verification Blueprint references",
   "Lifetime access — one-time payment, no subscription",
 ];
 
 const PremiumGate = ({
-  title = "Unlock Premium",
-  description = "Get lifetime access to all workbooks and Key Concepts for a single one-time payment.",
+  title = "Personal Standard Blueprint",
+  description = "Work through six guided workbooks to examine your beliefs, define your personal standard, and create clear action commitments.",
   children,
 }: Props) => {
   const { premium, loading, authenticated, startCheckout, checkoutLoading } = usePremium();
@@ -44,6 +47,7 @@ const PremiumGate = ({
         <h1 className="mt-2 font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl">
           {title}
         </h1>
+        <p className="mt-4 font-serif text-xl text-foreground">Turn your standards into a plan you can practice.</p>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">{description}</p>
 
         <ul className="mx-auto mt-8 max-w-md space-y-3 text-left">
@@ -73,7 +77,7 @@ const PremiumGate = ({
             ) : (
               <Sparkles className="h-4 w-4" />
             )}
-            {authenticated ? "Unlock Premium" : "Sign in to unlock"}
+            {authenticated ? "Get the Blueprint — $29" : "Sign in to get the Blueprint"}
           </Button>
           <p className="mt-3 text-xs text-muted-foreground">
             Secure checkout via Stripe. Lifetime access — no recurring charges.

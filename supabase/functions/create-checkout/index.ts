@@ -8,8 +8,8 @@ const corsHeaders = {
 
 const PRICE_CENTS = 2900;
 const CURRENCY = "usd";
-const PRODUCT_NAME = "Most Perfect — Premium Lifetime Access";
-const PRODUCT_DESC = "Lifetime access to all workbooks and Key Concepts.";
+const PRODUCT_NAME = "Most Perfect — Personal Standard Blueprint";
+const PRODUCT_DESC = "Turn your standards into a plan you can practice. Six guided workbooks to examine your beliefs, define your personal standard, and create clear action commitments. Includes lifetime access to workbooks and Key Concepts.";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });

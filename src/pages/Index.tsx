@@ -109,13 +109,19 @@ const Index = () => {
               <Button asChild size="lg" variant="secondary" className="gap-2">
                 <Link to="/workbooks">
                   <Download className="h-4 w-4" />
-                  Premium Workbooks
+                  Personal Standard Blueprint · $29
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link to="/course">View Course Map</Link>
               </Button>
             </div>
+
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">Turn your standards into a plan you can practice.</span>{" "}
+              Work through six guided workbooks to examine your beliefs, define your personal standard,
+              and create clear action commitments.
+            </p>
 
             {hasStarted && (
               <div className="mt-8 max-w-sm">
